@@ -56,7 +56,7 @@ public class Main {
 
                     CREATE TABLE IF NOT EXISTS file (
                         id UUID PRIMARY KEY,
-                        archive_id UUID NOT NULL REFERENCES archive(id) ON DELETE CASCADE,
+                        FOREIGN KEY (archive_id) NOT NULL REFERENCES archive(id) ON DELETE CASCADE,
                         name TEXT NOT NULL,
                         content TEXT,
                         created_at TIMESTAMP NOT NULL
